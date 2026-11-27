@@ -1,0 +1,22 @@
+I can't push to GitHub from here because your GitHub account isn't connected to Claude. I've sent you the game as **index.html**. It's one self-contained file, and that name lets GitHub Pages serve it straight away.
+
+**The easy way, in the browser on your laptop:**
+1. On GitHub, click **New repository** and name it something like `StoryCave`. Make it public so Pages can serve it.
+2. Click **uploading an existing file**, drag in `index.html`, and commit.
+3. Go to **Settings → Pages**, set the source to **Deploy from a branch**, pick `main` and `/ (root)`, and save.
+4. In a minute or two it will be live at `thecorcoran.github.io/StoryCave`, ready to link from your projects page.
+
+**From the terminal, if you'd rather** (after creating the empty repo on GitHub):
+```
+mkdir StoryCave && cd StoryCave
+mv ~/Downloads/index.html .
+git init && git add index.html
+git commit -m "Sleepy Dragon and story maker"
+git branch -M main
+git remote add origin https://github.com/thecorcoran/StoryCave.git
+git push -u origin main
+```
+
+Saved stories stay in the browser and site they were made in. Anything the kids make here won't show up on the GitHub copy, so use **Copy story code** here and paste it into the GitHub version to move a story over.
+
+If you connect GitHub in your claude.ai settings, I can push updates to the repo for you from then on.
