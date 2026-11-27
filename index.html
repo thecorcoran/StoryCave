@@ -1,22 +1,453 @@
-I can't push to GitHub from here because your GitHub account isn't connected to Claude. I've sent you the game as **index.html**. It's one self-contained file, and that name lets GitHub Pages serve it straight away.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sleepy Dragon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm bedtime picture book; big friendly words; every word can be heard
+   IDEA: a storybook page you step into; each room is one page, and kids can write their own pages
+   PICTURE: a lamp-lit cave where Ember the dragon grumbles awake until the last page, then sleeps
+   COLOUR and TYPE: dusk lilac ground, white pages, ember red, lamp gold; Andika, a typeface made for early readers
+   LAYOUT: cave scene band, the page (room, friends, things, what happened, ways out, pocket), Make tab for authors */
+:root{color-scheme:light dark;
+ --bg:#ece3f5;--card:#fff;--ink:#22182e;--soft:#62537a;--line:#d6c8e6;--ember:#c4361d;--onEmber:#fff;--violet:#5f3a96;--gold:#8a5a00;--paper:#fff4d6;--chip:#f4eefa;--good:#2f6b2f}
+@supports (color:light-dark(#000,#fff)){:root{
+ --bg:light-dark(#ece3f5,#17101f);--card:light-dark(#fff,#231a2f);--ink:light-dark(#22182e,#f3ecfa);--soft:light-dark(#62537a,#bcaccf);
+ --line:light-dark(#d6c8e6,#3d2f4c);--ember:light-dark(#c4361d,#ff7d5a);--onEmber:light-dark(#fff,#1d0d07);--violet:light-dark(#5f3a96,#c7a2f2);
+ --gold:light-dark(#8a5a00,#ffd36b);--paper:light-dark(#fff4d6,#3a301f);--chip:light-dark(#f4eefa,#2e2340);--good:light-dark(#2f6b2f,#9fdc8f)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Andika,"Comic Neue",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,14px);background:#241634;color:#f6eefc}
+.brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px}
+.tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #6c5490;background:transparent;color:#f6eefc;font-weight:700}
+.tabs button[aria-selected=true]{background:#ffd36b;border-color:#ffd36b;color:#241634}
+.scene{position:relative;height:clamp(160px,27vw,250px);background:#2a1a3e;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene h1{position:absolute;left:max(4vw,14px);bottom:34px;margin:0;color:#fff;font-size:clamp(30px,5vw,50px);line-height:1.05;text-shadow:0 3px 0 #1a0f28;text-wrap:balance;max-width:60%}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(3vw,12px) 48px}
+.page{position:relative;margin-top:-26px;background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(36,22,52,.18)}
+.rhead{display:flex;align-items:center;gap:10px}
+h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.1}
+h3{margin:22px 0 8px;font-size:16px;color:var(--soft);font-weight:700}
+.say{font-size:clamp(21px,2.7vw,25px);line-height:1.65;margin:10px 0 0}
+.w{cursor:pointer;border-radius:6px;padding:0 1px}
+.w:hover{background:var(--chip)}
+.w.lit{background:#ffd36b;color:#241634}
+.spk{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--chip);display:grid;place-items:center;padding:0}
+.spk svg{width:22px;height:22px;fill:var(--violet)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:21px;min-height:54px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--chip);display:inline-flex;align-items:center;gap:8px}
+.chip .em{font-size:26px;line-height:1}
+.chip[aria-pressed=true]{border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 25%,transparent)}
+.none{color:var(--soft);font-size:18px}
+.act{margin-top:12px;background:var(--paper);border-radius:18px;padding:14px}
+.acthead{font-weight:700;font-size:20px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,.act button,.go button{min-height:50px;padding:8px 18px;border-radius:14px;border:2px solid var(--ember);background:var(--card);color:var(--ember);font-weight:700;font-size:19px}
+.btn.primary,.act .row button:first-child{background:var(--ember);color:var(--onEmber)}
+.go{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.go button{text-align:left;display:inline-flex;gap:10px;align-items:center}
+.go button::before{content:"➜";font-size:20px}
+.magic{margin-top:12px}
+.magic label{display:block;font-weight:700;margin-bottom:6px}
+.magic input,.typing input{min-height:50px;font-size:22px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);letter-spacing:.06em;width:min(260px,100%)}
+.log{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:16px;background:var(--chip);font-size:19px;color:var(--soft)}
+.msg>span{flex:1;padding-top:6px}
+.msg.new{color:var(--ink);font-size:clamp(20px,2.5vw,23px)}
+.msg.note{background:var(--paper);font-style:italic}
+.msg.you{background:transparent;padding-block:2px;font-size:17px}
+.msg.big{background:var(--paper);color:var(--ink);font-weight:700}
+.msg .pip{flex:none;width:36px;height:36px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:2px dashed var(--line)}
+.typing{margin-top:16px}
+.typing label{display:block;font-weight:700;color:var(--soft);font-size:16px;margin-bottom:6px}
+.typing input{width:min(420px,100%);letter-spacing:0}
+.small{font-size:16px;color:var(--soft)}
+.toggle{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.toggle[aria-pressed=true]{border-color:var(--violet);background:var(--chip);font-weight:700}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 0;font-size:16px}
+select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:4px 10px;font-size:16px;max-width:100%}
+.win{text-align:center;padding:10px 0}
+.win h2{font-size:clamp(34px,5vw,48px);color:var(--ember)}
+.win .row{justify-content:center;margin-top:18px}
+/* maker */
+.mk-head{margin-top:24px}
+.mk-head p{margin:6px 0 14px;font-size:19px}
+.mk{margin-top:18px;background:var(--card);border-radius:20px;padding:clamp(14px,2.5vw,24px)}
+.mk>h3{margin:0 0 10px;font-size:22px;color:var(--ink)}
+details{border:2px solid var(--line);border-radius:16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:19px;min-height:48px;display:flex;align-items:center;gap:8px}
+summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.dbody{padding:0 16px 16px;display:grid;gap:12px}
+.f{display:grid;gap:4px}
+.f>span{font-size:15px;font-weight:700;color:var(--soft)}
+.f input,.f textarea{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px 12px;font-size:17px;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f input.emo{width:90px;font-size:26px;text-align:center}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;min-height:44px}
+.chk input{width:24px;height:24px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.pick button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--card)}
+.exit{border:2px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sub{font-weight:700;font-size:16px;margin-top:6px;color:var(--violet)}
+.del{border-color:var(--line)!important;color:var(--soft)!important;background:transparent!important;font-size:16px!important;min-height:44px!important}
+.warn{margin-top:16px;background:var(--paper);border-radius:16px;padding:12px 18px;font-size:17px}
+.warn ul{margin:6px 0 0;padding-left:22px}
+.code{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px}
+.ok{color:var(--good);font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:600px){.exit{grid-template-columns:minmax(0,1fr)}.scene h1{max-width:90%;bottom:30px}}
+@keyframes breathe{50%{transform:scaleY(1.035)}}
+@keyframes puff{0%{opacity:0;transform:translate(0,0)}30%{opacity:.8}100%{opacity:0;transform:translate(-30px,-46px)}}
+@keyframes float{0%{opacity:0;transform:translate(0,8px)}40%{opacity:1}100%{opacity:0;transform:translate(14px,-30px)}}
+.breath{transform-origin:110px 160px;animation:breathe 3.2s ease-in-out infinite}
+.smoke circle{animation:puff 2.6s ease-out infinite}
+.smoke circle:nth-child(2){animation-delay:.9s}.smoke circle:nth-child(3){animation-delay:1.7s}
+.zz text{animation:float 3s ease-out infinite;opacity:0}
+.zz text:nth-child(2){animation-delay:1s}.zz text:nth-child(3){animation-delay:2s}
+.scene .shut,.scene .zz{display:none}
+.scene.asleep .shut,.scene.asleep .zz{display:inline}
+.scene.asleep .open,.scene.asleep .smoke{display:none}
+.scene.nodragon .dragon{display:none}
+@media(prefers-reduced-motion:reduce){.breath,.smoke circle,.zz text{animation:none}.zz text{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-spk" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="stroke:var(--violet)"/></symbol>
+ <symbol id="i-pip" viewBox="0 0 40 40"><circle cx="11" cy="12" r="7" fill="#b9a9c9"/><circle cx="29" cy="12" r="7" fill="#b9a9c9"/><circle cx="11" cy="12" r="4" fill="#f3b8c8"/><circle cx="29" cy="12" r="4" fill="#f3b8c8"/><ellipse cx="20" cy="24" rx="13" ry="11" fill="#cbbdd9"/><circle cx="15" cy="22" r="2" fill="#241634"/><circle cx="25" cy="22" r="2" fill="#241634"/><circle cx="20" cy="28" r="2.4" fill="#e7708f"/></symbol>
+</svg>
 
-**The easy way, in the browser on your laptop:**
-1. On GitHub, click **New repository** and name it something like `StoryCave`. Make it public so Pages can serve it.
-2. Click **uploading an existing file**, drag in `index.html`, and commit.
-3. Go to **Settings → Pages**, set the source to **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-4. In a minute or two it will be live at `thecorcoran.github.io/StoryCave`, ready to link from your projects page.
+<header class="top">
+ <div class="brand"><svg width="30" height="30" aria-hidden="true"><use href="#i-pip"/></svg> Story Cave</div>
+ <nav class="tabs" role="tablist">
+  <button role="tab" id="tabPlay" aria-selected="true">Play</button>
+  <button role="tab" id="tabMake" aria-selected="false">Make a Story</button>
+ </nav>
+</header>
 
-**From the terminal, if you'd rather** (after creating the empty repo on GitHub):
-```
-mkdir StoryCave && cd StoryCave
-mv ~/Downloads/index.html .
-git init && git add index.html
-git commit -m "Sleepy Dragon and story maker"
-git branch -M main
-git remote add origin https://github.com/thecorcoran/StoryCave.git
-git push -u origin main
-```
+<main id="play">
+ <section class="scene" id="scene" aria-hidden="true">
+  <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice">
+   <defs>
+    <linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1029"/><stop offset="1" stop-color="#4a3270"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fire"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="1000" height="260" fill="url(#cv)"/>
+   <path d="M0 0H1000V40C930 30 900 70 840 55 780 40 760 90 690 70 640 56 600 20 520 34 450 46 420 10 340 26 270 40 240 80 170 60 110 44 60 70 0 50Z" fill="#140a1f"/>
+   <path d="M90 40l14 52 14-50zM250 60l10 40 12-42zM430 24l16 64 14-60zM610 30l10 44 12-40zM780 46l14 56 12-52zM930 32l10 40 10-40z" fill="#140a1f"/>
+   <circle cx="150" cy="170" r="120" fill="url(#glow)"/>
+   <circle cx="700" cy="170" r="190" fill="url(#fire)"/>
+   <path d="M0 214C180 196 320 222 500 206 680 192 820 214 1000 200V260H0Z" fill="#2a1a3e"/>
+   <path d="M0 236C200 226 380 246 560 232 760 220 880 240 1000 230V260H0Z" fill="#1d1230"/>
+   <g transform="translate(150 150)">
+    <rect x="-3" y="-34" width="6" height="12" fill="#3a2a50"/>
+    <path d="M-18 -22H18L14 22H-14Z" fill="#6b4a2a"/>
+    <rect x="-12" y="-16" width="24" height="32" rx="4" fill="#ffd36b"/>
+    <path d="M-20 22H20V28H-20Z" fill="#3a2a50"/>
+   </g>
+   <g class="dragon" transform="translate(560 82)">
+    <ellipse cx="130" cy="166" rx="190" ry="18" fill="#140a1f" opacity=".55"/>
+    <path d="M230 140C300 150 330 90 290 62 270 48 250 62 262 76" fill="none" stroke="#b83a28" stroke-width="24" stroke-linecap="round"/>
+    <g class="breath">
+     <path d="M60 70L84 36 100 66 122 30 140 64 164 34 178 70Z" fill="#ffb46b"/>
+     <ellipse cx="130" cy="112" rx="124" ry="56" fill="#df553a"/>
+     <ellipse cx="120" cy="134" rx="90" ry="28" fill="#ffb46b"/>
+     <path d="M110 74L180 0 196 52 238 22 226 92Z" fill="#a8331f"/>
+    </g>
+    <g transform="translate(8 104)">
+     <path d="M-6 -44L-22 -82-30-40ZM24 -42L28-84 6-46Z" fill="#ffd36b"/>
+     <circle r="50" fill="#df553a"/>
+     <ellipse cx="-44" cy="16" rx="38" ry="26" fill="#e8673f"/>
+     <circle cx="-62" cy="8" r="4" fill="#5a1a10"/><circle cx="-48" cy="6" r="4" fill="#5a1a10"/>
+     <path d="M-70 30Q-44 40-18 30" fill="none" stroke="#5a1a10" stroke-width="4" stroke-linecap="round"/>
+     <g class="open"><circle cx="2" cy="-10" r="13" fill="#fff"/><circle cx="-2" cy="-10" r="7" fill="#241634"/><path d="M-14-30L18-24" stroke="#5a1a10" stroke-width="5" stroke-linecap="round"/></g>
+     <path class="shut" d="M-12-8Q2 4 16-8" fill="none" stroke="#5a1a10" stroke-width="5" stroke-linecap="round"/>
+     <g class="smoke" fill="#cbbdd9"><circle cx="-70" cy="-6" r="9"/><circle cx="-60" cy="-12" r="7"/><circle cx="-76" cy="-2" r="6"/></g>
+    </g>
+    <g class="zz" fill="#ffd36b" font-family="Andika,sans-serif" font-weight="700"><text x="40" y="20" font-size="30">z</text><text x="64" y="0" font-size="38">z</text><text x="92" y="-22" font-size="48">Z</text></g>
+   </g>
+  </svg>
+  <h1 id="stTitle">The Sleepy Dragon</h1>
+ </section>
+ <div class="wrap">
+  <div class="page" id="pg" aria-live="polite"></div>
+  <div class="picker">
+   <label for="pickStory">Story:</label><select id="pickStory"></select>
+   <button class="toggle" id="typeTg" aria-pressed="false">Typing</button>
+   <button class="toggle" id="restart">Start over</button>
+  </div>
+  <p class="small">Tap any word to hear it. Tap the speaker to hear a whole part. Your place is saved in this browser.</p>
+ </div>
+</main>
 
-Saved stories stay in the browser and site they were made in. Anything the kids make here won't show up on the GitHub copy, so use **Copy story code** here and paste it into the GitHub version to move a story over.
+<main id="make" hidden>
+ <div class="wrap" id="mk"></div>
+</main>
 
-If you connect GitHub in your claude.ai settings, I can push updates to the repo for you from then on.
+<script>
+{
+const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',
+ intro:'Pip the mouse is in your pocket. "The dragon is up again," Pip says. "Can you help him sleep?"',
+ start:'path',
+ rooms:[
+  {id:'path',name:'The Hill Path',text:'You are on a path. A big hill is in front of you. GRUMBLE! GRUMBLE! It is the dragon. He can not sleep.',hint:'Read the sign. Then take the lamp.',things:['sign','lamp'],exits:[{label:'Go in the cave',to:'door'}]},
+  {id:'door',name:'The Cave Door',text:'You are at the door of the cave. It is cold. Inside, it is very, very dark.',hint:'Is your lamp on? Tap the lamp. Say the magic word from the sign.',things:[],exits:[{label:'Go into the dark',to:'hall',needs:'lamp_on',blocked:'It is too dark! You need a light.'},{label:'Go back out',to:'path'}]},
+  {id:'hall',name:'The Long Hall',text:'You are in a long hall. Your lamp shines on the rock. You see a green glow. You hear a drip, drip. Far away, the dragon says GRUMBLE.',hint:'There are many ways to go. Look in every room!',things:['page1'],exits:[{label:'Go to the green glow',to:'mush'},{label:'Go to the drip, drip',to:'pool'},{label:'Go up the little steps',to:'nest'},{label:'Go to the GRUMBLE',to:'bed'},{label:'Go back to the door',to:'door'}]},
+  {id:'mush',name:'The Mushroom Room',text:'Mushrooms grow here. They glow green, like little lamps. One mushroom is very, very big.',hint:'Look at the big mushroom.',things:['mushroom'],exits:[{label:'Go back to the hall',to:'hall'}]},
+  {id:'pool',name:'The Little Pool',text:'Drip, drip, drip. Water falls into a little pool. A frog sits on a rock. The frog looks sad.',hint:'Talk to the frog. What does the frog want?',things:['frog'],exits:[{label:'Go back to the hall',to:'hall'}]},
+  {id:'nest',name:'The Old Nest',text:'This is the old nest. The dragon slept here when he was little. It is soft and dusty.',hint:'Read the box. Say the word it tells you.',things:['blanket','box','shell'],exits:[{label:'Go down the steps',to:'hall'}]},
+  {id:'bed',name:"The Dragon's Bed",text:'Here is the dragon! His name is Ember. He is big and red. He sits on his rock bed, but he can not sleep. GRUMBLE!',hint:'Talk to Ember. Give him what he needs. Tap a page to sing it to him.',things:['ember'],exits:[{label:'Go back to the hall',to:'hall'}]}
+ ],
+ things:{
+  sign:{name:'sign',emoji:'🪧',look:'It is an old wood sign. It has words on it.',read:'Dark cave! Take the lamp. Say GLOW to make it shine.'},
+  lamp:{name:'lamp',emoji:'🏮',take:true,look:'It is an old lamp. It is not on.',magicWord:'glow',magicText:'You say GLOW. The lamp shines bright!',becomes:'lamp_on'},
+  lamp_on:{name:'shining lamp',emoji:'🔆',take:true,look:'Your lamp shines bright. Now you can see in the dark.'},
+  page1:{name:'page 1',emoji:'📜',take:true,look:'A page with words on it. It is part of a song!',read:'Close your eyes, the moon is high,',giveVerb:'Sing',giveText:'You sing: "Close your eyes, the moon is high."'},
+  mushroom:{name:'big mushroom',emoji:'🍄',look:'It is so big! Something is under it.',find:['page2']},
+  page2:{name:'page 2',emoji:'📜',take:true,look:'Another page of the song!',read:'Stars are blinking in the sky,',giveVerb:'Sing',giveText:'You sing: "Stars are blinking in the sky."'},
+  frog:{kind:'friend',name:'frog',emoji:'🐸',look:'A little green frog. It looks sad.',talk:'Ribbit. I am sad. I lost my shiny shell. Find it, and I will give you a page I found.',wants:['shell'],done:'Ribbit! My shell! I am so happy. Here is a page for you.',gives:['page3'],after:'Ribbit! I love my shell.'},
+  page3:{name:'page 3',emoji:'📜',take:true,look:'The frog found this page. It is wet!',read:'Fold your wings and rest your head,',giveVerb:'Sing',giveText:'You sing: "Fold your wings and rest your head."'},
+  blanket:{name:'blanket',emoji:'🧶',take:true,look:'A soft, warm blanket. It is very big.',giveText:'You put the blanket on Ember. "Ahh. Warm," he says.'},
+  box:{name:'box',emoji:'📦',look:'A little box. It is shut tight. There are words on the lid.',read:'The lid says: Say OPEN.',magicWord:'open',magicText:'Click! The box opens. A page is inside!',becomes:'box_open',magicFind:['page4']},
+  box_open:{name:'open box',emoji:'📦',look:'The box is open. It is empty now.'},
+  shell:{name:'shiny shell',emoji:'🐚',take:true,look:'A shiny pink shell. Who lost it?'},
+  page4:{name:'page 4',emoji:'📜',take:true,look:'The last page of the song!',read:'Sleep now in your rocky bed.',giveVerb:'Sing',giveText:'You sing: "Sleep now in your rocky bed."'},
+  ember:{kind:'friend',name:'Ember',emoji:'🐉',look:'Ember is a big red dragon. His eyes are wide open.',talk:'GRUMBLE! I am so cold. And I can not sleep! My mom sang me a song, but I lost the pages. Can you help me?',wants:['blanket','page1','page2','page3','page4'],more:'Ember yawns a big yawn. "More, please," he says.',done:'Ember shuts his eyes. He smiles a big smile. Snore... snore... The hill is quiet at last.',win:true,after:'Snore... snore...'}
+ }};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const newId=p=>p+Math.random().toString(36).slice(2,8);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function lev(a,b){const m=a.length,n=b.length,D=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)D[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1)}return D[m][n]}
+const close=(a,b)=>a===b||(a.length>2&&b.length>2&&lev(a,b)<=(b.length>5?2:1));
+
+/* ---------- speech ---------- */
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>canSpeak?`<button class="spk" data-say="${esc(t)}" aria-label="Read it to me"><svg aria-hidden="true"><use href="#i-spk"/></svg></button>`:'';
+const words=t=>String(t??'').split(/(\s+)/).map(p=>/^\s*$/.test(p)?p:`<span class="w" data-w="${esc(p.replace(/[^\p{L}\p{N}']/gu,''))}">${esc(p)}</span>`).join('');
+
+/* ---------- game engine ---------- */
+let story,S,mine=store.get('sd.stories')||{},typing=!!store.get('sd.typing'),fromTyping=false;
+const T=id=>story.things[id];
+const room=id=>story.rooms.find(r=>r.id===id);
+const here=()=>(S.rt[S.room]||[]).filter(id=>T(id));
+const theName=t=>/^[A-Z]/.test(t.name)?t.name:'the '+t.name;
+const names=ids=>ids.filter(T).map(i=>T(i).emoji+' '+T(i).name).join(', ');
+function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{room:story.start,pocket:[],rt,found:{},got:{},done:{},won:false,winText:'',log:story.intro?[{t:story.intro,k:'big'}]:[],sel:null}}
+function startStory(st,fresh){story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();renderPlay()}
+const save=()=>store.set('sd.game.'+story.id,S);
+function log(t,k=''){S.log.push({t,k});if(S.log.length>12)S.log.shift()}
+function place(id){if(S.pocket.includes(id)||Object.values(S.rt).some(a=>a.includes(id)))return;S.rt[S.room].push(id)}
+function look(id){const t=T(id);log(t.look||`It is ${theName(t)}.`);if(t.find?.length&&!S.found[id]){S.found[id]=1;t.find.filter(T).forEach(place);log('You found: '+names(t.find)+'!','big')}}
+function read(id){const t=T(id);if(t.read)log(t.read,'note');else log(`There are no words to read on ${theName(t)}.`)}
+function take(id){const t=T(id);if(!t.take||t.kind==='friend'){log(`You can not take ${theName(t)}.`);return}S.rt[S.room]=S.rt[S.room].filter(x=>x!==id);S.pocket.push(id);log(`You take ${theName(t)}. It is in your pocket now.`);S.sel=null}
+function talk(id){const t=T(id);log(S.done[id]?(t.after||t.done):(t.talk||`${cap(theName(t))} smiles at you.`))}
+function give(id,fid){const t=T(id),f=T(fid);if(!t||!f)return;const wants=(f.wants||[]).filter(T),got=S.got[fid]||(S.got[fid]=[]);
+ if(S.done[fid]||!wants.includes(id)||got.includes(id)){log(`${cap(theName(f))} does not want that.`);return}
+ S.pocket=S.pocket.filter(x=>x!==id);got.push(id);S.sel=null;log(t.giveText||`You give ${theName(t)} to ${theName(f)}.`);
+ if(wants.every(w=>got.includes(w))){S.done[fid]=1;log(f.done||`${cap(theName(f))} is so happy!`,'big');const g=(f.gives||[]).filter(x=>T(x)&&!S.pocket.includes(x));
+  g.forEach(x=>{for(const k in S.rt)S.rt[k]=S.rt[k].filter(y=>y!==x);S.pocket.push(x)});if(g.length)log('You got: '+names(g)+'!','big');
+  if(f.win){S.won=true;S.winText=f.done||'You did it!'}}
+ else if(f.more)log(f.more)}
+function magic(word,only){const w=String(word||'').trim().toLowerCase();if(!w)return false;const pool=[...here(),...S.pocket].filter(id=>T(id).magicWord&&(!only||id===only));
+ const hit=pool.find(id=>T(id).magicWord.trim().toLowerCase()===w);
+ if(!hit){if(only){log(pool.some(id=>lev(T(id).magicWord.trim().toLowerCase(),w)<=1)?'So close! Check how you spell it.':'Nothing happens. Look for a magic word to read.','pip')}return false}
+ const t=T(hit);log(t.magicText||'Something happens!','big');
+ if(t.becomes&&T(t.becomes)){const swap=a=>a.map(x=>x===hit?t.becomes:x);S.pocket=swap(S.pocket);S.rt[S.room]=swap(S.rt[S.room])}
+ (t.magicFind||[]).filter(T).forEach(place);S.sel=null;return true}
+function go(x){if(!x||!room(x.to))return;if(x.needs&&T(x.needs)&&!S.pocket.includes(x.needs)){log(x.blocked||'You can not go that way yet.','pip');return}S.room=x.to;S.sel=null;S.log=[]}
+function hint(){log(room(S.room).hint||'Tap things to see what you can do. Look at everything!','pip')}
+
+/* ---------- typing parser ---------- */
+const V={look:'look',l:'look',see:'look',x:'look',take:'take',get:'take',grab:'take',pick:'take',read:'read',talk:'talk',speak:'talk',ask:'talk',hi:'talk',hello:'talk',give:'give',sing:'give',put:'give',go:'go',walk:'go',run:'go',say:'say',help:'hint',hint:'hint',pip:'hint',pocket:'pocket',i:'pocket',bag:'pocket',inventory:'pocket'};
+const STOP=new Set(['a','an','the','to','at','on','with','my','up','in','of','go']);
+function findThing(ws,pool){ws=ws.filter(w=>!STOP.has(w));const nums=ws.filter(w=>/^\d+$/.test(w)),wd=ws.filter(w=>!/^\d+$/.test(w));
+ return pool.find(id=>{const nw=T(id).name.toLowerCase().split(/\s+/),nn=nw.filter(w=>/^\d+$/.test(w));if(nums.length&&!nums.every(n=>nn.includes(n)))return false;return wd.some(w=>nw.some(n=>close(w,n)))||(!wd.length&&nums.length)})}
+function findExit(ws){const ex=(room(S.room).exits||[]).filter(x=>room(x.to));let best=null,score=0;
+ ws=ws.filter(w=>w.length>1&&!['go','to','the'].includes(w));ex.forEach(x=>{const lw=String(x.label).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').split(/\s+/);const s=ws.filter(w=>lw.some(n=>close(w,n))).length;if(s>score){score=s;best=x}});return best}
+function parse(raw){raw=raw.trim();if(!raw)return;log('> '+raw,'you');const ws=raw.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu,' ').split(/\s+/).filter(Boolean);
+ let v=V[ws[0]];if(!v){const k=Object.keys(V).find(k=>k.length>3&&lev(k,ws[0])<=1);if(k)v=V[k]}
+ const rest=ws.slice(1),vis=[...here(),...S.pocket];
+ if(!v){if(magic(raw))return;const x=findExit(ws);if(x)return go(x);
+  if([...here(),...S.pocket].some(id=>T(id).magicWord))return log('Nothing happens. Is that the right word?','pip');
+  return log('Pip does not know that. Try LOOK, TAKE, READ, TALK, or GO.','pip')}
+ const need=(id,what)=>{if(!id)log(`Pip can not find that. ${what}`,'pip');return id};
+ switch(v){
+  case 'look':{if(!rest.length){log(room(S.room).text);return}const id=need(findThing(rest,vis),'Look at the list of things.');if(id)look(id);return}
+  case 'read':{const id=need(findThing(rest,vis),'What do you want to read?');if(id)read(id);return}
+  case 'take':{const id=need(findThing(rest,here()),'Is it in this room?');if(id)take(id);return}
+  case 'talk':{const fr=here().filter(id=>T(id).kind==='friend');const id=findThing(rest,fr)||fr[0];if(!id)return log('There is no one here to talk to.','pip');talk(id);return}
+  case 'give':{const id=need(findThing(rest,S.pocket),'Is it in your pocket?');if(!id)return;const fr=here().filter(x=>T(x).kind==='friend');const f=findThing(rest.filter(w=>!T(id).name.toLowerCase().split(' ').includes(w)),fr)||fr[0];if(!f)return log('There is no one here to give it to.','pip');give(id,f);return}
+  case 'go':{const x=findExit(rest);if(x)go(x);else log('Pip does not see that way. Look at the ways to go.','pip');return}
+  case 'say':{if(!magic(rest.join(' ')))log('Nothing happens.','pip');return}
+  case 'hint':hint();return;
+  case 'pocket':log(S.pocket.length?'In your pocket: '+names(S.pocket):'Your pocket is empty.');return}}
+
+/* ---------- play view ---------- */
+function chip(id){const t=T(id);return`<button class="chip" data-thing="${esc(id)}" aria-pressed="${S.sel===id}"><span class="em">${esc(t.emoji||'❔')}</span>${esc(t.name)}</button>`}
+function row(ids,empty){if(!ids.length)return`<p class="none">${empty}</p>`;return`<div class="chips">${ids.map(chip).join('')}</div>`+(ids.includes(S.sel)?panel(S.sel):'')}
+function panel(id){const t=T(id);if(!t)return'';const inP=S.pocket.includes(id),inR=here().includes(id),fr=here().filter(x=>T(x).kind==='friend'&&x!==id);
+ const b=['<button data-a="look">Look</button>'];if(t.read)b.push('<button data-a="read">Read</button>');if(t.kind==='friend')b.push('<button data-a="talk">Talk</button>');
+ if(t.take&&inR&&t.kind!=='friend')b.push('<button data-a="take">Take</button>');
+ if(inP)fr.forEach(f=>b.push(`<button data-a="give" data-to="${esc(f)}">${esc(t.giveVerb||'Give')} to ${esc(T(f).name)}</button>`));
+ if(canSpeak)b.push('<button data-a="hear">Hear it</button>');
+ const m=t.magicWord?`<form class="magic"><label for="mw">Say a magic word:</label><div class="row"><input id="mw" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Say it</button></div></form>`:'';
+ return`<div class="act"><div class="acthead">${esc(t.emoji||'')} ${esc(t.name)}</div><div class="row">${b.join('')}</div>${m}</div>`}
+function renderPlay(){const sc=$('#scene');sc.classList.toggle('asleep',!!S.won);sc.classList.toggle('nodragon',!Object.values(story.things).some(t=>t.emoji==='🐉'));
+ $('#stTitle').textContent=story.title||'My Story';document.title=story.title||'Story Cave';
+ const pg=$('#pg');
+ if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
+ const r=room(S.room),h=here(),fr=h.filter(id=>T(id).kind==='friend'),it=h.filter(id=>T(id).kind!=='friend'),lg=S.log.slice(-4);
+ pg.innerHTML=`<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+r.text)}</div>
+ <p class="say">${words(r.text)}</p>
+ ${fr.length?`<h3>Who is here</h3>${row(fr)}`:''}
+ <h3>You see</h3>${row(it,'Nothing else here.')}
+ ${lg.length?`<div class="log">${lg.map((m,i)=>`<div class="msg ${esc(m.k)} ${i===lg.length-1?'new':''}">${m.k==='pip'?'<svg class="pip" aria-label="Pip says"><use href="#i-pip"/></svg>':''}<span>${words(m.t)}</span>${m.k==='you'?'':spk(m.t)}</div>`).join('')}</div>`:''}
+ <h3>Ways to go</h3><div class="go">${(r.exits||[]).filter(x=>room(x.to)).map((x,i)=>`<button data-a="go" data-i="${i}">${esc(x.label||'Go')}</button>`).join('')||'<p class="none">No ways out yet.</p>'}</div>
+ <h3>In your pocket</h3>${row(S.pocket,'Nothing yet.')}
+ ${typing?`<form class="typing" id="typeForm"><label for="cmd">Type what to do (like: take lamp)</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Do it</button></div></form>`:''}
+ <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
+ save();if(typing&&fromTyping)$('#cmd')?.focus();const mw=$('#mw');if(mw&&!fromTyping)mw.focus({preventScroll:true});fromTyping=false}
+function act(a,el){const id=S.sel;
+ if(a==='look'&&id)look(id);else if(a==='read'&&id)read(id);else if(a==='take'&&id)take(id);else if(a==='talk'&&id)talk(id);
+ else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='hear'&&id){speak(T(id).name);return}
+ else if(a==='go'){go((room(S.room).exits||[]).filter(x=>room(x.to))[+el.dataset.i])}
+ else if(a==='hint')hint();else if(a==='restart'){startStory(story,true);return}else if(a==='tomake'){show('make');return}
+ renderPlay()}
+$('#pg').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){speak(w.dataset.w);w.classList.add('lit');setTimeout(()=>w.classList.remove('lit'),600);return}
+ const s=e.target.closest('.spk');if(s){speak(s.dataset.say);return}
+ const c=e.target.closest('[data-thing]');if(c){S.sel=S.sel===c.dataset.thing?null:c.dataset.thing;renderPlay();return}
+ const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b)});
+$('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='typeForm'){const v=$('#cmd').value;fromTyping=true;parse(v);renderPlay()}
+ else if(e.target.classList.contains('magic')){const v=$('#mw').value;magic(v,S.sel);renderPlay()}});
+$('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
+$('#restart').addEventListener('click',()=>startStory(story,true));
+function fillPicker(){const ok=Object.values(mine).filter(s=>!problems(s).length);$('#pickStory').innerHTML=`<option value="${DRAGON.id}">The Sleepy Dragon</option>`+ok.map(s=>`<option value="${esc(s.id)}">${esc(s.title||'My Story')}</option>`).join('');$('#pickStory').value=story?.id||DRAGON.id}
+$('#pickStory').addEventListener('change',e=>{const id=e.target.value;startStory(id===DRAGON.id?DRAGON:clone(mine[id]))});
+
+/* ---------- story maker ---------- */
+let E=null;const openSet=new Set();
+function problems(s){const p=[];if(!s.rooms?.length){p.push('Add a room.');return p}
+ if(!s.rooms.find(r=>r.id===s.start))p.push('Pick the room where the story starts.');
+ s.rooms.forEach(r=>{const n=r.name||'a room';if(!r.name)p.push('Every room needs a name.');(r.exits||[]).forEach(x=>{if(!x.label)p.push(`In ${n}, a way out needs words for its button.`);if(!s.rooms.find(q=>q.id===x.to))p.push(`In ${n}, the way "${x.label||'?'}" needs a room to go to.`)})});
+ Object.values(s.things||{}).forEach(t=>{if(!t.name)p.push('Every thing and friend needs a name.')});return[...new Set(p)]}
+const saveMine=()=>{if(E){mine[E.id]=E;store.set('sd.stories',mine)}};
+function blank(){const r=newId('r');return{id:newId('s'),title:'My Story',intro:'',start:r,rooms:[{id:r,name:'The First Room',text:'You are in a room.',hint:'',things:[],exits:[]}],things:{}}}
+function getP(o,p){return p.split('.').reduce((a,k)=>a?.[k],o)}
+function setP(o,p,v){const k=p.split('.'),last=k.pop();const t=k.reduce((a,x)=>a[x]??(a[x]={}),o);t[last]=v}
+const fld=(l,p,v,x='')=>`<label class="f"><span>${l}</span><input data-k="${p}" value="${esc(v)}" ${x}></label>`;
+const area=(l,p,v)=>`<label class="f"><span>${l}</span><textarea data-k="${p}">${esc(v)}</textarea></label>`;
+const sel=(l,p,v,opts,rr)=>`<label class="f"><span>${l}</span><select data-k="${p}" ${rr?'data-rr':''}>${opts.map(([a,b])=>`<option value="${esc(a)}" ${a===(v||'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+const chk=(l,p,v)=>`<label class="chk"><input type="checkbox" data-k="${p}" ${v?'checked':''}> ${l}</label>`;
+function pick(l,p,arr,opts){arr=arr||[];return`<div class="f"><span>${l}</span><div class="pick">${opts.length?opts.map(([id,n])=>`<button type="button" data-tog="${p}" data-v="${esc(id)}" aria-pressed="${arr.includes(id)}">${esc(n)}</button>`).join(''):'<span class="small">Make some things first.</span>'}</div></div>`}
+function renderMaker(){if(!E)E=Object.values(mine)[0]||blank();const pr=problems(E);
+ const ro=E.rooms.map(r=>[r.id,r.name||'(no name)']),to=Object.entries(E.things).map(([id,t])=>[id,`${t.emoji||''} ${t.name||'(no name)'}`]);
+ const roomCard=(r,i)=>`<details data-o="${r.id}" ${openSet.has(r.id)?'open':''}><summary><span class="nm">${esc(r.name||'New room')}</span>${E.start===r.id?'<span class="kind">start</span>':''}</summary><div class="dbody">
+  ${fld('Room name',`rooms.${i}.name`,r.name,'data-sum')}
+  ${area('What happens here? (Keep it short.)',`rooms.${i}.text`,r.text)}
+  ${fld("Pip's hint for this room",`rooms.${i}.hint`,r.hint)}
+  ${pick('Things and friends in this room',`rooms.${i}.things`,r.things,to)}
+  <div class="sub">Ways out</div>
+  ${(r.exits||[]).map((x,j)=>`<div class="exit">${fld('The button says',`rooms.${i}.exits.${j}.label`,x.label,'placeholder="Go in the cave"')}${sel('It goes to',`rooms.${i}.exits.${j}.to`,x.to,[['','Pick a room'],...ro])}${sel('You need to have',`rooms.${i}.exits.${j}.needs`,x.needs,[['','Nothing'],...to])}${fld('If you can not go, say',`rooms.${i}.exits.${j}.blocked`,x.blocked)}<div><button class="btn del" data-m="delExit" data-i="${i}" data-j="${j}">Remove this way</button></div></div>`).join('')}
+  <div class="row"><button class="btn" data-m="addExit" data-i="${i}">+ Add a way out</button><button class="btn del" data-m="delRoom" data-i="${i}">Delete room</button></div></div></details>`;
+ const thingCard=(id,t)=>{const p=`things.${id}`,fr=t.kind==='friend';return`<details data-o="${id}" ${openSet.has(id)?'open':''}><summary><span class="nm">${esc((t.emoji||'')+' '+(t.name||'New'))}</span><span class="kind">${fr?'friend':'thing'}</span></summary><div class="dbody">
+  <div class="row" style="align-items:end">${fld('Picture',`${p}.emoji`,t.emoji,'class="emo" data-sum maxlength="4"')}<div style="flex:1">${fld('Name',`${p}.name`,t.name,'data-sum')}</div></div>
+  ${sel('Is it a thing or a friend?',`${p}.kind`,t.kind||'',[['','A thing'],['friend','A friend (you can talk to it)']],1)}
+  ${area('When you LOOK at it, say',`${p}.look`,t.look)}
+  ${area('When you READ it, say (leave empty if it has no words)',`${p}.read`,t.read)}
+  ${fr?'':chk('You can take it',`${p}.take`,t.take)}
+  ${pick('Looking at it finds these',`${p}.find`,t.find,to.filter(o=>o[0]!==id))}
+  <div class="sub">Magic word (if you want one)</div>
+  ${fld('Magic word',`${p}.magicWord`,t.magicWord,'autocapitalize="characters"')}
+  ${area('When the magic works, say',`${p}.magicText`,t.magicText)}
+  ${sel('It turns into',`${p}.becomes`,t.becomes,[['','It stays the same'],...to.filter(o=>o[0]!==id)])}
+  ${pick('The magic makes these show up',`${p}.magicFind`,t.magicFind,to.filter(o=>o[0]!==id))}
+  ${fr?`<div class="sub">Friend</div>
+  ${area('When you TALK, it says',`${p}.talk`,t.talk)}
+  ${pick('It wants these',`${p}.wants`,t.wants,to.filter(o=>o[0]!==id))}
+  ${area('When it gets one but wants more, say',`${p}.more`,t.more)}
+  ${area('When it has everything, say',`${p}.done`,t.done)}
+  ${pick('Then it gives you',`${p}.gives`,t.gives,to.filter(o=>o[0]!==id))}
+  ${area('If you talk to it after, it says',`${p}.after`,t.after)}
+  ${chk('Making this friend happy wins the story!',`${p}.win`,t.win)}`:`<div class="sub">Giving it</div>
+  ${fld('The give button says (like Give or Sing)',`${p}.giveVerb`,t.giveVerb,'placeholder="Give"')}
+  ${area('When you give it, say',`${p}.giveText`,t.giveText)}`}
+  <div><button class="btn del" data-m="delThing" data-id="${esc(id)}">Delete ${fr?'friend':'thing'}</button></div></div></details>`};
+ const others=Object.values(mine).filter(s=>s.id!==E.id);
+ $('#mk').innerHTML=`<div class="mk-head"><h2>Make a Story</h2><p>Make rooms. Put things and friends in them. Then press Play!</p>
+ <div class="row"><button class="btn primary" data-m="play">Play my story</button><button class="btn" data-m="new">New story</button><button class="btn" data-m="copyDragon">Change the Sleepy Dragon</button>
+ ${others.length?`<select id="openSel" aria-label="My stories">${others.map(s=>`<option value="${esc(s.id)}">${esc(s.title||'My Story')}</option>`).join('')}</select><button class="btn" data-m="open">Open</button>`:''}</div>
+ <p class="small" id="saved">Saved in this browser as you type.</p></div>
+ ${pr.length?`<div class="warn"><b>Fix these to play:</b><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <section class="mk"><h3>1. The story</h3><div class="dbody" style="padding:0">${fld('Story title',`title`,E.title)}${area('How does it start? (Pip says this first.)','intro',E.intro)}${sel('Start in this room','start',E.start,[['','Pick a room'],...ro],1)}</div></section>
+ <section class="mk"><h3>2. Rooms</h3>${E.rooms.map(roomCard).join('')}<button class="btn" data-m="addRoom">+ Add a room</button></section>
+ <section class="mk"><h3>3. Things and friends</h3>${Object.entries(E.things).map(([id,t])=>thingCard(id,t)).join('')||'<p class="none">No things yet.</p>'}<div class="row"><button class="btn" data-m="addThing">+ Add a thing</button><button class="btn" data-m="addFriend">+ Add a friend</button></div></section>
+ <section class="mk"><h3>4. Keep or share</h3><p class="small">Copy the story code and paste it somewhere safe, or send it to someone. Paste a code below to open a story.</p>
+ <div class="row"><button class="btn" data-m="copy">Copy story code</button><span id="copied" class="ok" hidden>Copied!</span></div>
+ <textarea class="code" id="codeOut" readonly hidden aria-label="Story code"></textarea>
+ <label class="f" style="margin-top:12px"><span>Paste a story code</span><textarea class="code" id="codeIn"></textarea></label>
+ <div class="row" style="margin-top:8px"><button class="btn" data-m="load">Open this code</button><label class="btn" style="display:inline-flex;align-items:center">Open a file<input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" hidden></label><span id="loadMsg" class="small"></span></div>
+ <div style="margin-top:18px"><button class="btn del" data-m="delStory">Delete this story</button></div></section>`}
+function scrub(s){s.rooms=s.rooms.filter(Boolean);const ids=new Set(Object.keys(s.things));const keep=a=>(a||[]).filter(x=>ids.has(x));
+ s.rooms.forEach(r=>{r.things=keep(r.things);(r.exits||[]).forEach(x=>{if(x.needs&&!ids.has(x.needs))x.needs=''})});
+ Object.values(s.things).forEach(t=>{['find','magicFind','wants','gives'].forEach(k=>{if(t[k])t[k]=keep(t[k])});if(t.becomes&&!ids.has(t.becomes))t.becomes=''})}
+function sanitize(o){if(!o||!Array.isArray(o.rooms)||typeof o.things!=='object')throw 0;const str=v=>typeof v==='string'?v:'';const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
+ const s={id:newId('s'),title:str(o.title)||'My Story',intro:str(o.intro),start:str(o.start),rooms:o.rooms.map(r=>({id:str(r?.id)||newId('r'),name:str(r?.name),text:str(r?.text),hint:str(r?.hint),things:ar(r?.things),exits:(Array.isArray(r?.exits)?r.exits:[]).map(x=>({label:str(x?.label),to:str(x?.to),needs:str(x?.needs),blocked:str(x?.blocked)}))})),things:{}};
+ for(const [id,t] of Object.entries(o.things)){if(!t||typeof t!=='object')continue;const n={};['name','emoji','kind','look','read','magicWord','magicText','becomes','talk','more','done','after','giveVerb','giveText'].forEach(k=>{if(str(t[k]))n[k]=str(t[k])});['find','magicFind','wants','gives'].forEach(k=>{if(ar(t[k]).length)n[k]=ar(t[k])});if(t.take)n.take=true;if(t.win)n.win=true;if(n.kind!=='friend')delete n.kind;s.things[id.replace(/[.\s]/g,'_')]=n}
+ scrub(s);return s}
+function loadCode(txt){try{E=sanitize(JSON.parse(txt));saveMine();renderMaker();$('#loadMsg').textContent='Opened!';return}catch(e){}$('#loadMsg').textContent='That code did not work. Check that you copied all of it.'}
+const mk=$('#mk');
+mk.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;setP(E,k,el.type==='checkbox'?el.checked:el.value);
+ if(el.hasAttribute('data-sum')){const d=el.closest('details'),n=d?.querySelector('summary .nm');if(n){const p=k.replace(/\.(emoji|name)$/,'');const t=getP(E,p);n.textContent=t.emoji!==undefined||p.startsWith('things')?`${t.emoji||''} ${t.name||'New'}`:(t.name||'New room')}}
+ saveMine()});
+mk.addEventListener('change',e=>{const el=e.target;if(el.id==='fileIn'&&el.files[0]){const r=new FileReader();r.onload=()=>loadCode(r.result);r.readAsText(el.files[0]);return}
+ if(el.dataset.k&&el.tagName==='SELECT'){if(el.dataset.k.endsWith('.kind')&&el.value==='friend'){delete getP(E,el.dataset.k.replace(/\.kind$/,'')).take}renderMaker()}});
+mk.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;d.open?openSet.add(d.dataset.o):openSet.delete(d.dataset.o)},true);
+mk.addEventListener('click',e=>{const tg=e.target.closest('[data-tog]');if(tg){const p=tg.dataset.tog,v=tg.dataset.v;let a=getP(E,p);if(!Array.isArray(a)){a=[];setP(E,p,a)}const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);saveMine();renderMaker();return}
+ const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,i=+b.dataset.i;
+ const twoTap=()=>{if(b.dataset.armed)return true;b.dataset.armed=1;const old=b.textContent;b.textContent='Tap again to delete';setTimeout(()=>{b.textContent=old;delete b.dataset.armed},3000);return false};
+ if(m==='addRoom'){const id=newId('r');E.rooms.push({id,name:'',text:'',hint:'',things:[],exits:[]});if(!E.start)E.start=id;openSet.add(id)}
+ else if(m==='delRoom'){if(!twoTap())return;const id=E.rooms[i].id;E.rooms.splice(i,1);E.rooms.forEach(r=>r.exits=(r.exits||[]).filter(x=>x.to!==id));if(E.start===id)E.start=E.rooms[0]?.id||''}
+ else if(m==='addExit'){(E.rooms[i].exits||(E.rooms[i].exits=[])).push({label:'',to:'',needs:'',blocked:''})}
+ else if(m==='delExit'){E.rooms[i].exits.splice(+b.dataset.j,1)}
+ else if(m==='addThing'||m==='addFriend'){const id=newId('t');E.things[id]=m==='addFriend'?{kind:'friend',name:'',emoji:'🙂'}:{name:'',emoji:'⭐',take:true};openSet.add(id)}
+ else if(m==='delThing'){if(!twoTap())return;delete E.things[b.dataset.id];scrub(E)}
+ else if(m==='new'){E=blank();openSet.add(E.rooms[0].id)}
+ else if(m==='copyDragon'){E=clone(DRAGON);E.id=newId('s');E.title='My Sleepy Dragon'}
+ else if(m==='open'){const s=mine[$('#openSel').value];if(s)E=s}
+ else if(m==='delStory'){if(!twoTap())return;delete mine[E.id];store.set('sd.stories',mine);store.del('sd.game.'+E.id);E=Object.values(mine)[0]||blank()}
+ else if(m==='play'){const pr=problems(E);if(pr.length){renderMaker();window.scrollTo({top:0,behavior:'smooth'});return}saveMine();show('play');startStory(clone(E),true);fillPicker();return}
+ else if(m==='copy'){const code=JSON.stringify(E);const o=$('#codeOut');o.hidden=false;o.value=code;o.select();try{navigator.clipboard.writeText(code).then(()=>{$('#copied').hidden=false},()=>{})}catch(err){}return}
+ else if(m==='load'){loadCode($('#codeIn').value);return}
+ saveMine();renderMaker()});
+
+/* ---------- tabs ---------- */
+function show(v){const p=v==='play';$('#play').hidden=!p;$('#make').hidden=p;$('#tabPlay').setAttribute('aria-selected',p);$('#tabMake').setAttribute('aria-selected',!p);
+ if(p)fillPicker();else renderMaker();try{history.replaceState(null,'',p?'#play':'#make')}catch(e){}window.scrollTo(0,0)}
+$('#tabPlay').addEventListener('click',()=>show('play'));
+$('#tabMake').addEventListener('click',()=>show('make'));
+$('#typeTg').setAttribute('aria-pressed',typing);
+startStory(DRAGON);fillPicker();
+if(location.hash==='#make')show('make');
+}
+</script>
+</body>
+</html>
