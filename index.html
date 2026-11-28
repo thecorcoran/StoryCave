@@ -120,7 +120,22 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 .scene.asleep .shut,.scene.asleep .zz{display:inline}
 .scene.asleep .open,.scene.asleep .smoke{display:none}
 .scene.nodragon .dragon{display:none}
-@media(prefers-reduced-motion:reduce){.breath,.smoke circle,.zz text{animation:none}.zz text{opacity:1}}
+.scene .sc{display:none}.scene[data-sc=cave] .sc-cave,.scene[data-sc=farm] .sc-farm,.scene[data-sc=book] .sc-book{display:inline}
+.scene[data-sc=farm] h1{color:#3a1d10;text-shadow:0 2px 0 #ffe9c4}
+@keyframes peck{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(28deg)}}
+.peck{transform-origin:30px -6px;transform-box:view-box;animation:peck 2.4s ease-in-out infinite}
+.shelf-h{margin:28px 0 4px}
+.shelf-h p{margin:4px 0 0;font-size:19px}
+.lvl{margin:22px 0 10px;font-size:18px;color:var(--soft);font-weight:700}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.book{position:relative;min-height:190px;border:0;border-radius:8px 18px 18px 8px;padding:16px 14px 14px 22px;text-align:left;background:var(--c,#6a3fa3);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:inset 8px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(36,22,52,.18);font-size:19px;font-weight:700;line-height:1.2}
+.book .em{font-size:44px;line-height:1}
+.book .lv{margin-top:auto;font-size:14px;font-weight:400;opacity:.9}
+.book .done{position:absolute;top:10px;right:10px;background:#ffd36b;color:#241634;border-radius:999px;padding:2px 10px;font-size:13px}
+.book[disabled]{opacity:.45;cursor:default}
+.book:not([disabled]):hover{transform:translateY(-3px)}
+.prog{margin:8px 0 0;font-size:17px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.peck,.breath,.smoke circle,.zz text{animation:none}.zz text{opacity:1}}
 </style>
 </head>
 <body>
@@ -138,6 +153,8 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 </header>
 
 <main id="play">
+ <section class="wrap" id="shelf"></section>
+ <div id="game" hidden>
  <section class="scene" id="scene" aria-hidden="true">
   <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice">
    <defs>
@@ -145,6 +162,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
     <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
     <radialGradient id="fire"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
    </defs>
+   <g class="sc sc-cave">
    <rect width="1000" height="260" fill="url(#cv)"/>
    <path d="M0 0H1000V40C930 30 900 70 840 55 780 40 760 90 690 70 640 56 600 20 520 34 450 46 420 10 340 26 270 40 240 80 170 60 110 44 60 70 0 50Z" fill="#140a1f"/>
    <path d="M90 40l14 52 14-50zM250 60l10 40 12-42zM430 24l16 64 14-60zM610 30l10 44 12-40zM780 46l14 56 12-52zM930 32l10 40 10-40z" fill="#140a1f"/>
@@ -179,17 +197,46 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
     </g>
     <g class="zz" fill="#ffd36b" font-family="Andika,sans-serif" font-weight="700"><text x="40" y="20" font-size="30">z</text><text x="64" y="0" font-size="38">z</text><text x="92" y="-22" font-size="48">Z</text></g>
    </g>
+   </g>
+   <g class="sc sc-farm">
+    <rect width="1000" height="260" fill="#f6b56b"/>
+    <rect y="90" width="1000" height="170" fill="#ffd9a0"/>
+    <circle cx="820" cy="70" r="46" fill="#fff1c4"/>
+    <path d="M0 170C160 120 300 150 460 132 620 114 760 150 1000 120V260H0Z" fill="#8cbf5a"/>
+    <path d="M0 206C200 186 380 214 560 198 760 182 880 206 1000 196V260H0Z" fill="#5e9a3c"/>
+    <g transform="translate(640 70)">
+     <path d="M0 60L90 0 180 60Z" fill="#7a2418"/><rect y="60" width="180" height="110" fill="#b8392a"/>
+     <rect x="62" y="98" width="56" height="72" fill="#7a2418"/><path d="M62 98L118 170M118 98L62 170" stroke="#f4e3c8" stroke-width="5"/>
+     <rect x="76" y="40" width="28" height="22" fill="#f4e3c8"/>
+    </g>
+    <g fill="#6b4a2a"><rect x="40" y="168" width="8" height="48"/><rect x="140" y="164" width="8" height="48"/><rect x="240" y="166" width="8" height="48"/><rect x="20" y="180" width="250" height="7"/><rect x="20" y="198" width="250" height="7"/></g>
+    <g transform="translate(400 182)">
+     <ellipse cx="0" cy="48" rx="54" ry="8" fill="#3f6b28" opacity=".5"/>
+     <path d="M-6 30v18M10 30v18" stroke="#e0a020" stroke-width="5" stroke-linecap="round"/>
+     <path d="M-50 0C-60-30-30-40-20-20 0-30 40-20 44 6 40 34-30 40-50 0Z" fill="#a0602e"/>
+     <path d="M-40-8C-20 0 0 0 16-4" fill="none" stroke="#7a4420" stroke-width="5" stroke-linecap="round"/>
+     <g class="peck"><circle cx="40" cy="-14" r="18" fill="#a0602e"/><path d="M36-34c4-10 10-10 12-2 4-8 12-4 8 4z" fill="#d8342a"/><path d="M56-16l14 4-14 5z" fill="#e0a020"/><circle cx="44" cy="-18" r="3.4" fill="#241634"/><path d="M50-4c2 8-6 10-6 2" fill="#d8342a"/></g>
+    </g>
+   </g>
+   <g class="sc sc-book">
+    <rect width="1000" height="260" fill="#2a1a3e"/>
+    <circle cx="840" cy="62" r="34" fill="#fff1c4"/><circle cx="828" cy="54" r="34" fill="#2a1a3e"/>
+    <g fill="#ffd36b"><circle cx="90" cy="50" r="3"/><circle cx="210" cy="90" r="2"/><circle cx="320" cy="40" r="3"/><circle cx="460" cy="76" r="2"/><circle cx="560" cy="30" r="3"/><circle cx="660" cy="96" r="2"/><circle cx="960" cy="120" r="3"/><circle cx="740" cy="140" r="2"/></g>
+    <path d="M0 220C200 204 400 226 600 212 800 198 900 214 1000 208V260H0Z" fill="#1d1230"/>
+    <g transform="translate(500 196)"><path d="M0 0C-60-24-140-24-200-6V30C-140 12-60 12 0 36Z" fill="#fff4d6"/><path d="M0 0C60-24 140-24 200-6V30C140 12 60 12 0 36Z" fill="#f2e2b8"/><path d="M0 0V36" stroke="#c9a96a" stroke-width="3"/></g>
+   </g>
   </svg>
   <h1 id="stTitle">The Sleepy Dragon</h1>
  </section>
  <div class="wrap">
   <div class="page" id="pg" aria-live="polite"></div>
   <div class="picker">
-   <label for="pickStory">Story:</label><select id="pickStory"></select>
+   <button class="toggle" id="toShelf">Back to the shelf</button>
    <button class="toggle" id="typeTg" aria-pressed="false">Typing</button>
    <button class="toggle" id="restart">Start over</button>
   </div>
   <p class="small">Tap any word to hear it. Tap the speaker to hear a whole part. Your place is saved in this browser.</p>
+ </div>
  </div>
 </main>
 
@@ -199,7 +246,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 
 <script>
 {
-const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',
+const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',scene:'cave',
  intro:'Pip the mouse is in your pocket. "The dragon is up again," Pip says. "Can you help him sleep?"',
  start:'path',
  rooms:[
@@ -228,6 +275,40 @@ const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',
   ember:{kind:'friend',name:'Ember',emoji:'🐉',look:'Ember is a big red dragon. His eyes are wide open.',talk:'GRUMBLE! I am so cold. And I can not sleep! My mom sang me a song, but I lost the pages. Can you help me?',wants:['blanket','page1','page2','page3','page4'],more:'Ember yawns a big yawn. "More, please," he says.',done:'Ember shuts his eyes. He smiles a big smile. Snore... snore... The hill is quiet at last.',win:true,after:'Snore... snore...'}
  }};
 
+const egg=n=>({name:'egg',emoji:'🥚',take:true,look:'A brown egg. Mom needs this!',giveText:'Mom puts the egg in her big bowl.'});
+const HEN={id:'hen-got-out',title:'The Hen Got Out',scene:'farm',
+ intro:'Pip the mouse is in your pocket. "Uh oh," says Pip. "The hen got out! Let us go help Mom."',
+ start:'kitchen',
+ rooms:[
+  {id:'kitchen',name:'The Kitchen',text:'It is morning. Mom is in the kitchen with a big bowl. A key hangs on a hook by the door.',hint:'Talk to Mom. Take the key. Then go look for eggs!',things:['mom','key','milk'],exits:[{label:'Go out to the porch',to:'porch'}]},
+  {id:'porch',name:'The Porch',text:'You are on the porch. There are boots by the door. You can see the garden, the woodshed, and the big red barn.',hint:'Look at the boots.',things:['boots'],exits:[{label:'Go to the garden',to:'garden'},{label:'Go to the woodshed',to:'shed'},{label:'Go to the red barn',to:'barn',needs:'key',blocked:'The barn door is locked. You need a key.'},{label:'Go back in the kitchen',to:'kitchen'}]},
+  {id:'garden',name:'The Garden',text:'The garden has peas and big green lettuce. A crow sits on the fence. He looks at you.',hint:'Look at the lettuce. Talk to the crow.',things:['lettuce','crow'],exits:[{label:'Go back to the porch',to:'porch'}]},
+  {id:'shed',name:'The Woodshed',text:'It is dark in here. It smells like wood. There is a big wood pile and a sack of corn.',hint:'Look at the wood pile. Hens love corn!',things:['woodpile','corn'],exits:[{label:'Go back to the porch',to:'porch'}]},
+  {id:'barn',name:'The Barn',text:'The barn is big. The hay goes up to the roof. The cat sits in a box. She will not get up.',hint:'Look at the hay. Talk to the cat. What does she want?',things:['hay','cat'],exits:[{label:'Go out the back door',to:'woods'},{label:'Go back to the porch',to:'porch'}]},
+  {id:'woods',name:'The Edge of the Woods',text:'Tall trees grow here. The bushes shake and shake. Something is in there! A little sign is on a tree.',hint:'Read the sign. Say the word to the bushes.',things:['sign','bushes'],exits:[{label:'Go back in the barn',to:'barn'}]}
+ ],
+ things:{
+  mom:{kind:'friend',name:'Mom',emoji:'👩',look:'Mom has a big bowl. It is empty.',talk:'The hen got out! She laid eggs all over the farm. Can you find six eggs for me?',wants:['egg1','egg2','egg3','egg4','egg5','egg6'],more:'"Good job!" says Mom. "Find more eggs!"',done:'Six eggs! Mom makes a big breakfast. Eggs and toast for everyone. Yum, yum!',win:true,after:'Yum, yum!'},
+  key:{name:'barn key',emoji:'🔑',take:true,look:'A big old key. It is for the barn door.'},
+  milk:{name:'cup of milk',emoji:'🥛',take:true,look:'A little cup of milk. Who likes milk?'},
+  boots:{name:'boots',emoji:'👢',look:'Big muddy boots. Look! Something is in one!',find:['egg1']},
+  lettuce:{name:'lettuce',emoji:'🥬',look:'Big green leaves. You see something under them!',find:['egg2']},
+  crow:{kind:'friend',name:'crow',emoji:'🐦',look:'A big black crow on the fence.',talk:'Caw! I saw the hen! She ran past the barn to the woods. Caw, caw!'},
+  woodpile:{name:'wood pile',emoji:'🪵',look:'So much wood! Look, an egg is on top!',find:['egg3']},
+  corn:{name:'corn',emoji:'🌽',take:true,look:'Yellow corn. Hens love corn!'},
+  hay:{name:'hay',emoji:'🌾',look:'Soft hay. Something is in it!',find:['egg4']},
+  cat:{kind:'friend',name:'cat',emoji:'🐈',look:'A gray cat in a box. She looks warm.',talk:'Mew. I am sitting on an egg. It is so warm here. But I would get up for some milk.',wants:['milk'],done:'The cat jumps up to drink the milk. She left an egg in the box!',gives:['egg5'],after:'Purr, purr.'},
+  sign:{name:'sign',emoji:'🪧',look:'A little wood sign on a tree.',read:'To call a hen, say COME.'},
+  bushes:{name:'bushes',emoji:'🌳',look:'The bushes shake and shake. Cluck?',magicWord:'come',magicText:'You say COME. Out pops the hen! Cluck, cluck!',magicFind:['hen']},
+  hen:{kind:'friend',name:'hen',emoji:'🐔',look:'A brown hen. She looks hungry.',talk:'Cluck! I ran too far. I am so hungry. Do you have any corn?',wants:['corn'],done:'The hen eats the corn. Then she lays an egg, just for you! She runs home to her coop.',gives:['egg6'],after:'Cluck, cluck!'},
+  egg1:egg(),egg2:egg(),egg3:egg(),egg4:egg(),egg5:egg(),egg6:egg()
+ }};
+const BUILT=[DRAGON,HEN];
+const SHELF=[
+ {lv:1,t:'The Sleepy Dragon',em:'🐉',c:'#b8392a',id:'sleepy-dragon'},{lv:1,t:'The Hen Got Out',em:'🐔',c:'#a0602e',id:'hen-got-out'},{lv:1,t:"Pip's Lost Cheese",em:'🧀',c:'#8a6a00'},
+ {lv:2,t:"The Crab King's Crown",em:'🦀',c:'#1d6e7a'},{lv:2,t:'The Lighthouse Cat',em:'🐈',c:'#2f4f8a'},{lv:2,t:'The Library After Dark',em:'📚',c:'#5f3a96'},
+ {lv:3,t:'The Lost Bell',em:'🔔',c:'#7a4a12'},{lv:3,t:'The Snow Fort',em:'❄️',c:'#3d6a9a'},{lv:3,t:'The Clockwork Garden',em:'🗝️',c:'#3f6b28'},{lv:3,t:'The Map in the Bottle',em:'🍾',c:'#1f5a52'}];
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -245,7 +326,7 @@ const spk=t=>canSpeak?`<button class="spk" data-say="${esc(t)}" aria-label="Read
 const words=t=>String(t??'').split(/(\s+)/).map(p=>/^\s*$/.test(p)?p:`<span class="w" data-w="${esc(p.replace(/[^\p{L}\p{N}']/gu,''))}">${esc(p)}</span>`).join('');
 
 /* ---------- game engine ---------- */
-let story,S,mine=store.get('sd.stories')||{},typing=!!store.get('sd.typing'),fromTyping=false;
+let story,S,fin=store.get('sd.finished')||{},mine=store.get('sd.stories')||{},typing=!!store.get('sd.typing'),fromTyping=false;
 const T=id=>story.things[id];
 const room=id=>story.rooms.find(r=>r.id===id);
 const here=()=>(S.rt[S.room]||[]).filter(id=>T(id));
@@ -265,7 +346,7 @@ function give(id,fid){const t=T(id),f=T(fid);if(!t||!f)return;const wants=(f.wan
  S.pocket=S.pocket.filter(x=>x!==id);got.push(id);S.sel=null;log(t.giveText||`You give ${theName(t)} to ${theName(f)}.`);
  if(wants.every(w=>got.includes(w))){S.done[fid]=1;log(f.done||`${cap(theName(f))} is so happy!`,'big');const g=(f.gives||[]).filter(x=>T(x)&&!S.pocket.includes(x));
   g.forEach(x=>{for(const k in S.rt)S.rt[k]=S.rt[k].filter(y=>y!==x);S.pocket.push(x)});if(g.length)log('You got: '+names(g)+'!','big');
-  if(f.win){S.won=true;S.winText=f.done||'You did it!'}}
+  if(f.win){S.won=true;S.winText=f.done||'You did it!';fin[story.id]=1;store.set('sd.finished',fin)}}
  else if(f.more)log(f.more)}
 function magic(word,only){const w=String(word||'').trim().toLowerCase();if(!w)return false;const pool=[...here(),...S.pocket].filter(id=>T(id).magicWord&&(!only||id===only));
  const hit=pool.find(id=>T(id).magicWord.trim().toLowerCase()===w);
@@ -311,14 +392,14 @@ function panel(id){const t=T(id);if(!t)return'';const inP=S.pocket.includes(id),
  if(canSpeak)b.push('<button data-a="hear">Hear it</button>');
  const m=t.magicWord?`<form class="magic"><label for="mw">Say a magic word:</label><div class="row"><input id="mw" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Say it</button></div></form>`:'';
  return`<div class="act"><div class="acthead">${esc(t.emoji||'')} ${esc(t.name)}</div><div class="row">${b.join('')}</div>${m}</div>`}
-function renderPlay(){const sc=$('#scene');sc.classList.toggle('asleep',!!S.won);sc.classList.toggle('nodragon',!Object.values(story.things).some(t=>t.emoji==='🐉'));
+function renderPlay(){const sc=$('#scene');sc.dataset.sc=['cave','farm','book'].includes(story.scene)?story.scene:'book';sc.classList.toggle('asleep',!!S.won);sc.classList.toggle('nodragon',!Object.values(story.things).some(t=>t.emoji==='🐉'));
  $('#stTitle').textContent=story.title||'My Story';document.title=story.title||'Story Cave';
  const pg=$('#pg');
- if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
+ if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="shelf">Pick another story</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
  const r=room(S.room),h=here(),fr=h.filter(id=>T(id).kind==='friend'),it=h.filter(id=>T(id).kind!=='friend'),lg=S.log.slice(-4);
  pg.innerHTML=`<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+r.text)}</div>
  <p class="say">${words(r.text)}</p>
- ${fr.length?`<h3>Who is here</h3>${row(fr)}`:''}
+ ${fr.length?`<h3>Who is here</h3>${row(fr)}${fr.map(id=>{const f=T(id),w=(f.wants||[]).filter(T);return w.length>1&&!S.done[id]?`<p class="prog">${esc(cap(theName(f)))} has ${(S.got[id]||[]).length} of ${w.length}.</p>`:''}).join('')}`:''}
  <h3>You see</h3>${row(it,'Nothing else here.')}
  ${lg.length?`<div class="log">${lg.map((m,i)=>`<div class="msg ${esc(m.k)} ${i===lg.length-1?'new':''}">${m.k==='pip'?'<svg class="pip" aria-label="Pip says"><use href="#i-pip"/></svg>':''}<span>${words(m.t)}</span>${m.k==='you'?'':spk(m.t)}</div>`).join('')}</div>`:''}
  <h3>Ways to go</h3><div class="go">${(r.exits||[]).filter(x=>room(x.to)).map((x,i)=>`<button data-a="go" data-i="${i}">${esc(x.label||'Go')}</button>`).join('')||'<p class="none">No ways out yet.</p>'}</div>
@@ -330,7 +411,7 @@ function act(a,el){const id=S.sel;
  if(a==='look'&&id)look(id);else if(a==='read'&&id)read(id);else if(a==='take'&&id)take(id);else if(a==='talk'&&id)talk(id);
  else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='hear'&&id){speak(T(id).name);return}
  else if(a==='go'){go((room(S.room).exits||[]).filter(x=>room(x.to))[+el.dataset.i])}
- else if(a==='hint')hint();else if(a==='restart'){startStory(story,true);return}else if(a==='tomake'){show('make');return}
+ else if(a==='hint')hint();else if(a==='restart'){startStory(story,true);return}else if(a==='tomake'){show('make');return}else if(a==='shelf'){show('play');return}
  renderPlay()}
 $('#pg').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){speak(w.dataset.w);w.classList.add('lit');setTimeout(()=>w.classList.remove('lit'),600);return}
  const s=e.target.closest('.spk');if(s){speak(s.dataset.say);return}
@@ -340,8 +421,12 @@ $('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='type
  else if(e.target.classList.contains('magic')){const v=$('#mw').value;magic(v,S.sel);renderPlay()}});
 $('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
 $('#restart').addEventListener('click',()=>startStory(story,true));
-function fillPicker(){const ok=Object.values(mine).filter(s=>!problems(s).length);$('#pickStory').innerHTML=`<option value="${DRAGON.id}">The Sleepy Dragon</option>`+ok.map(s=>`<option value="${esc(s.id)}">${esc(s.title||'My Story')}</option>`).join('');$('#pickStory').value=story?.id||DRAGON.id}
-$('#pickStory').addEventListener('change',e=>{const id=e.target.value;startStory(id===DRAGON.id?DRAGON:clone(mine[id]))});
+function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv?'Level '+o.lv:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
+ $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[1,2,3].map(l=>`<div class="lvl">Level ${l}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+ <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
+function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;window.scrollTo(0,0)}
+$('#toShelf').addEventListener('click',()=>show('play'));
 
 /* ---------- story maker ---------- */
 let E=null;const openSet=new Set();
@@ -393,11 +478,11 @@ function renderMaker(){if(!E)E=Object.values(mine)[0]||blank();const pr=problems
   <div><button class="btn del" data-m="delThing" data-id="${esc(id)}">Delete ${fr?'friend':'thing'}</button></div></div></details>`};
  const others=Object.values(mine).filter(s=>s.id!==E.id);
  $('#mk').innerHTML=`<div class="mk-head"><h2>Make a Story</h2><p>Make rooms. Put things and friends in them. Then press Play!</p>
- <div class="row"><button class="btn primary" data-m="play">Play my story</button><button class="btn" data-m="new">New story</button><button class="btn" data-m="copyDragon">Change the Sleepy Dragon</button>
+ <div class="row"><button class="btn primary" data-m="play">Play my story</button><button class="btn" data-m="new">New story</button><button class="btn" data-m="copyDragon">Change the Sleepy Dragon</button><button class="btn" data-m="copyHen">Change the Hen Got Out</button>
  ${others.length?`<select id="openSel" aria-label="My stories">${others.map(s=>`<option value="${esc(s.id)}">${esc(s.title||'My Story')}</option>`).join('')}</select><button class="btn" data-m="open">Open</button>`:''}</div>
  <p class="small" id="saved">Saved in this browser as you type.</p></div>
  ${pr.length?`<div class="warn"><b>Fix these to play:</b><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
- <section class="mk"><h3>1. The story</h3><div class="dbody" style="padding:0">${fld('Story title',`title`,E.title)}${area('How does it start? (Pip says this first.)','intro',E.intro)}${sel('Start in this room','start',E.start,[['','Pick a room'],...ro],1)}</div></section>
+ <section class="mk"><h3>1. The story</h3><div class="dbody" style="padding:0">${fld('Story title',`title`,E.title)}${area('How does it start? (Pip says this first.)','intro',E.intro)}${sel('Start in this room','start',E.start,[['','Pick a room'],...ro],1)}${sel('Picture at the top','scene',E.scene||'book',[['book','Night sky and a book'],['cave','A cave'],['farm','A farm']])}</div></section>
  <section class="mk"><h3>2. Rooms</h3>${E.rooms.map(roomCard).join('')}<button class="btn" data-m="addRoom">+ Add a room</button></section>
  <section class="mk"><h3>3. Things and friends</h3>${Object.entries(E.things).map(([id,t])=>thingCard(id,t)).join('')||'<p class="none">No things yet.</p>'}<div class="row"><button class="btn" data-m="addThing">+ Add a thing</button><button class="btn" data-m="addFriend">+ Add a friend</button></div></section>
  <section class="mk"><h3>4. Keep or share</h3><p class="small">Copy the story code and paste it somewhere safe, or send it to someone. Paste a code below to open a story.</p>
@@ -410,7 +495,7 @@ function scrub(s){s.rooms=s.rooms.filter(Boolean);const ids=new Set(Object.keys(
  s.rooms.forEach(r=>{r.things=keep(r.things);(r.exits||[]).forEach(x=>{if(x.needs&&!ids.has(x.needs))x.needs=''})});
  Object.values(s.things).forEach(t=>{['find','magicFind','wants','gives'].forEach(k=>{if(t[k])t[k]=keep(t[k])});if(t.becomes&&!ids.has(t.becomes))t.becomes=''})}
 function sanitize(o){if(!o||!Array.isArray(o.rooms)||typeof o.things!=='object')throw 0;const str=v=>typeof v==='string'?v:'';const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
- const s={id:newId('s'),title:str(o.title)||'My Story',intro:str(o.intro),start:str(o.start),rooms:o.rooms.map(r=>({id:str(r?.id)||newId('r'),name:str(r?.name),text:str(r?.text),hint:str(r?.hint),things:ar(r?.things),exits:(Array.isArray(r?.exits)?r.exits:[]).map(x=>({label:str(x?.label),to:str(x?.to),needs:str(x?.needs),blocked:str(x?.blocked)}))})),things:{}};
+ const s={id:newId('s'),scene:str(o.scene),title:str(o.title)||'My Story',intro:str(o.intro),start:str(o.start),rooms:o.rooms.map(r=>({id:str(r?.id)||newId('r'),name:str(r?.name),text:str(r?.text),hint:str(r?.hint),things:ar(r?.things),exits:(Array.isArray(r?.exits)?r.exits:[]).map(x=>({label:str(x?.label),to:str(x?.to),needs:str(x?.needs),blocked:str(x?.blocked)}))})),things:{}};
  for(const [id,t] of Object.entries(o.things)){if(!t||typeof t!=='object')continue;const n={};['name','emoji','kind','look','read','magicWord','magicText','becomes','talk','more','done','after','giveVerb','giveText'].forEach(k=>{if(str(t[k]))n[k]=str(t[k])});['find','magicFind','wants','gives'].forEach(k=>{if(ar(t[k]).length)n[k]=ar(t[k])});if(t.take)n.take=true;if(t.win)n.win=true;if(n.kind!=='friend')delete n.kind;s.things[id.replace(/[.\s]/g,'_')]=n}
  scrub(s);return s}
 function loadCode(txt){try{E=sanitize(JSON.parse(txt));saveMine();renderMaker();$('#loadMsg').textContent='Opened!';return}catch(e){}$('#loadMsg').textContent='That code did not work. Check that you copied all of it.'}
@@ -432,21 +517,22 @@ mk.addEventListener('click',e=>{const tg=e.target.closest('[data-tog]');if(tg){c
  else if(m==='delThing'){if(!twoTap())return;delete E.things[b.dataset.id];scrub(E)}
  else if(m==='new'){E=blank();openSet.add(E.rooms[0].id)}
  else if(m==='copyDragon'){E=clone(DRAGON);E.id=newId('s');E.title='My Sleepy Dragon'}
+ else if(m==='copyHen'){E=clone(HEN);E.id=newId('s');E.title='My Hen Story'}
  else if(m==='open'){const s=mine[$('#openSel').value];if(s)E=s}
  else if(m==='delStory'){if(!twoTap())return;delete mine[E.id];store.set('sd.stories',mine);store.del('sd.game.'+E.id);E=Object.values(mine)[0]||blank()}
- else if(m==='play'){const pr=problems(E);if(pr.length){renderMaker();window.scrollTo({top:0,behavior:'smooth'});return}saveMine();show('play');startStory(clone(E),true);fillPicker();return}
+ else if(m==='play'){const pr=problems(E);if(pr.length){renderMaker();window.scrollTo({top:0,behavior:'smooth'});return}saveMine();show('play');openGame();startStory(clone(E),true);return}
  else if(m==='copy'){const code=JSON.stringify(E);const o=$('#codeOut');o.hidden=false;o.value=code;o.select();try{navigator.clipboard.writeText(code).then(()=>{$('#copied').hidden=false},()=>{})}catch(err){}return}
  else if(m==='load'){loadCode($('#codeIn').value);return}
  saveMine();renderMaker()});
 
 /* ---------- tabs ---------- */
 function show(v){const p=v==='play';$('#play').hidden=!p;$('#make').hidden=p;$('#tabPlay').setAttribute('aria-selected',p);$('#tabMake').setAttribute('aria-selected',!p);
- if(p)fillPicker();else renderMaker();try{history.replaceState(null,'',p?'#play':'#make')}catch(e){}window.scrollTo(0,0)}
+ if(p){$('#shelf').hidden=false;$('#game').hidden=true;renderShelf()}else renderMaker();try{history.replaceState(null,'',p?'#play':'#make')}catch(e){}window.scrollTo(0,0)}
 $('#tabPlay').addEventListener('click',()=>show('play'));
 $('#tabMake').addEventListener('click',()=>show('make'));
 $('#typeTg').setAttribute('aria-pressed',typing);
-startStory(DRAGON);fillPicker();
-if(location.hash==='#make')show('make');
+story=DRAGON;S=newState();
+show(location.hash==='#make'?'make':'play');
 }
 </script>
 </body>
