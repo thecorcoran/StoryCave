@@ -26,15 +26,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,14px);background:#241634;color:#f6eefc}
-.brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px}
+.brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
+.back{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #ffd36b;background:#ffd36b;color:#241634;font-weight:700;font-size:17px}
 .tabs{display:flex;gap:6px}
 .tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #6c5490;background:transparent;color:#f6eefc;font-weight:700}
 .tabs button[aria-selected=true]{background:#ffd36b;border-color:#ffd36b;color:#241634}
-.scene{position:relative;height:clamp(160px,27vw,250px);background:#2a1a3e;overflow:hidden}
+.scene{position:relative;height:clamp(150px,26vw,380px);background:#2a1a3e;overflow:hidden}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
-.scene h1{position:absolute;left:max(4vw,14px);bottom:34px;margin:0;color:#fff;font-size:clamp(30px,5vw,50px);line-height:1.05;text-shadow:0 3px 0 #1a0f28;text-wrap:balance;max-width:60%}
+.gtitle{margin:22px 0 14px;font-size:clamp(30px,4.6vw,46px);line-height:1.05;text-wrap:balance;color:var(--ink)}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(3vw,12px) 48px}
-.page{position:relative;margin-top:-26px;background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(36,22,52,.18)}
+.page{position:relative;background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(36,22,52,.18)}
 .rhead{display:flex;align-items:center;gap:10px}
 h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.1}
 h3{margin:22px 0 8px;font-size:16px;color:var(--soft);font-weight:700}
@@ -107,7 +108,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 .code{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px}
 .ok{color:var(--good);font-weight:700}
 [hidden]{display:none!important}
-@media(max-width:600px){.exit{grid-template-columns:minmax(0,1fr)}.scene h1{max-width:90%;bottom:30px}}
+@media(max-width:600px){.exit{grid-template-columns:minmax(0,1fr)}}
 @keyframes breathe{50%{transform:scaleY(1.035)}}
 @keyframes puff{0%{opacity:0;transform:translate(0,0)}30%{opacity:.8}100%{opacity:0;transform:translate(-30px,-46px)}}
 @keyframes float{0%{opacity:0;transform:translate(0,8px)}40%{opacity:1}100%{opacity:0;transform:translate(14px,-30px)}}
@@ -121,15 +122,19 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 .scene.asleep .open,.scene.asleep .smoke{display:none}
 .scene.nodragon .dragon{display:none}
 .scene .sc{display:none}.scene[data-sc=cave] .sc-cave,.scene[data-sc=farm] .sc-farm,.scene[data-sc=book] .sc-book,.scene[data-sc=sea] .sc-sea,.scene[data-sc=snow] .sc-snow{display:inline}
-.scene[data-sc=snow] h1{color:#1d2f4a;text-shadow:0 2px 0 #fff}
+
 @keyframes beam{0%,100%{opacity:.35}50%{opacity:.8}}.beam{animation:beam 3s ease-in-out infinite}
-.scene[data-sc=farm] h1{color:#3a1d10;text-shadow:0 2px 0 #ffe9c4}
+
 @keyframes peck{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(28deg)}}
 .peck{transform-origin:30px -6px;transform-box:view-box;animation:peck 2.4s ease-in-out infinite}
-.shelf-h{margin:28px 0 4px}
+.shelf-h{margin:28px 0 4px;text-align:center}
+#shelf{max-width:1000px}
 .shelf-h p{margin:4px 0 0;font-size:19px}
-.lvl{margin:22px 0 10px;font-size:18px;color:var(--soft);font-weight:700}
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.lvl{text-align:center;margin:26px 0 12px;font-size:18px;color:var(--soft);font-weight:700}
+.books{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.books .book{width:170px;flex:none}
+#shelf>.none{text-align:center}
+@media(max-width:420px){.books .book{width:calc(50% - 7px)}}
 .book{position:relative;min-height:190px;border:0;border-radius:8px 18px 18px 8px;padding:16px 14px 14px 22px;text-align:left;background:var(--c,#6a3fa3);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:inset 8px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(36,22,52,.18);font-size:19px;font-weight:700;line-height:1.2}
 .book .em{font-size:44px;line-height:1}
 .book .lv{margin-top:auto;font-size:14px;font-weight:400;opacity:.9}
@@ -147,7 +152,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 </svg>
 
 <header class="top">
- <div class="brand"><svg width="30" height="30" aria-hidden="true"><use href="#i-pip"/></svg> Story Cave</div>
+ <div class="brand"><button class="back" id="backBtn" hidden aria-label="Back to the shelf">&#8592; Shelf</button><svg width="30" height="30" aria-hidden="true"><use href="#i-pip"/></svg> Story Cave</div>
  <nav class="tabs" role="tablist">
   <button role="tab" id="tabPlay" aria-selected="true">Play</button>
   <button role="tab" id="tabMake" aria-selected="false">Make a Story</button>
@@ -252,9 +257,9 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
     <g transform="translate(500 196)"><path d="M0 0C-60-24-140-24-200-6V30C-140 12-60 12 0 36Z" fill="#fff4d6"/><path d="M0 0C60-24 140-24 200-6V30C140 12 60 12 0 36Z" fill="#f2e2b8"/><path d="M0 0V36" stroke="#c9a96a" stroke-width="3"/></g>
    </g>
   </svg>
-  <h1 id="stTitle">The Sleepy Dragon</h1>
  </section>
  <div class="wrap">
+  <h1 class="gtitle" id="stTitle">The Sleepy Dragon</h1>
   <div class="page" id="pg" aria-live="polite"></div>
   <div class="picker">
    <button class="toggle" id="toShelf">Back to the shelf</button>
@@ -680,8 +685,9 @@ function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button 
  $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[1,2,3].map(l=>`<div class="lvl">Level ${l}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
  <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
-function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;window.scrollTo(0,0)}
+function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}
 $('#toShelf').addEventListener('click',()=>show('play'));
+$('#backBtn').addEventListener('click',()=>show('play'));
 
 /* ---------- story maker ---------- */
 let E=null;const openSet=new Set();
@@ -781,13 +787,13 @@ mk.addEventListener('click',e=>{const tg=e.target.closest('[data-tog]');if(tg){c
  saveMine();renderMaker()});
 
 /* ---------- tabs ---------- */
-function show(v){const p=v==='play';$('#play').hidden=!p;$('#make').hidden=p;$('#tabPlay').setAttribute('aria-selected',p);$('#tabMake').setAttribute('aria-selected',!p);
- if(p){$('#shelf').hidden=false;$('#game').hidden=true;renderShelf()}else renderMaker();try{history.replaceState(null,'',p?'#play':'#make')}catch(e){}window.scrollTo(0,0)}
+function show(v){const p=v==='play';$('#backBtn').hidden=p;$('#play').hidden=!p;$('#make').hidden=p;$('#tabPlay').setAttribute('aria-selected',p);$('#tabMake').setAttribute('aria-selected',!p);
+ if(p){$('#shelf').hidden=false;$('#game').hidden=true;renderShelf()}else renderMaker();try{history.replaceState(null,'',p?'#stories':'#maker')}catch(e){}window.scrollTo(0,0)}
 $('#tabPlay').addEventListener('click',()=>show('play'));
 $('#tabMake').addEventListener('click',()=>show('make'));
 $('#typeTg').setAttribute('aria-pressed',typing);
 story=DRAGON;S=newState();
-show(location.hash==='#make'?'make':'play');
+show(/^#make/.test(location.hash)?'make':'play');
 }
 </script>
 </body>
