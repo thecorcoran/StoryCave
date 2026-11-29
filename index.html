@@ -563,8 +563,45 @@ const BOTTLE={id:'map-bottle',title:'The Map in the Bottle',scene:'sea',
   letters:{name:'box of letters',emoji:'📦',take:true,look:'A little tin box full of old letters, tied with string.',read:'The first letter says: Hello, friend! My name is Lucy. I am nine. I love the sea and my little boat. I hope you find this one day.',giveText:'You give the box of letters to Grandma.'}
  }};
 
-const BUILT=[DRAGON,HEN,CHEESE,CRAB,LIGHT,LIBRARY,BELL,SNOW,CLOCK,BOTTLE];
+// First adventures: every word is readable at Learning Folk reading stage 2 (HAT) or 3 (CHIP).
+const HAT={id:'big-red-hat',title:'The Big Red Hat',scene:'farm',
+ intro:'Pip is sad. A big red bug got his hat! Can you get it? Tap Pip.',
+ start:'log',
+ rooms:[
+  {id:'log',name:'The Log',text:'You are at a log. Pip is on the log. Pip is sad.',hint:'Tap Pip.',things:['pip'],exits:[{label:'Run to the mud',to:'mud'},{label:'Hop to the den',to:'den'},{label:'Hop up the hill',to:'hill'}]},
+  {id:'mud',name:'The Mud',text:'It is a big mud pit. It is wet. Is a nut in the mud?',hint:'Tap the mud.',things:['mud'],exits:[{label:'Run to the log',to:'log'}]},
+  {id:'den',name:'The Den',text:'A fox is in a den. The fox is not mad. The fox is a pal.',hint:'Tap the fox.',things:['fox'],exits:[{label:'Run to the log',to:'log'}]},
+  {id:'hill',name:'The Hill',text:'You are up on a big hill. A big red bug is on the hill. It has the hat!',hint:'Tap the bug. Can you get a nut?',things:['bug'],exits:[{label:'Run to the log',to:'log'}]}
+ ],
+ things:{
+  pip:{kind:'friend',name:'Pip',emoji:'🐭',look:'Pip is sad. Pip had a red hat. A bug got it.',talk:'The bug got the hat. Can you get it?',wants:['hat'],done:'Pip has his hat! Pip is not sad. Pip can hug you!',win:true,after:'Pip can hop, hop, hop!'},
+  mud:{name:'mud',emoji:'🟫',look:'It is wet mud. A nut is in it!',find:['nut']},
+  nut:{name:'nut',emoji:'🌰',take:true,look:'It is a big nut.'},
+  fox:{kind:'friend',name:'fox',emoji:'🦊',look:'A red fox in a den.',talk:'I am a fox. I nap in a den. The bug is up on the hill. Get the bug a nut!'},
+  bug:{kind:'friend',name:'bug',emoji:'🐞',look:'A big red bug. It has the hat!',talk:'Can I have a nut? If I get a nut, you get the hat.',wants:['nut'],done:'The bug has the nut. You get the hat!',gives:['hat'],after:'Yum, yum!'},
+  hat:{name:'red hat',emoji:'🎩',take:true,look:'It is the red hat of Pip.'}
+ }};
+const CHIP={id:'chip-and-fish',title:'Chip and the Fish',scene:'sea',
+ intro:'Chip the cat is on the dock. Chip is sad. Chip must have a fish to munch. Can you help Chip?',
+ start:'dock',
+ rooms:[
+  {id:'dock',name:'The Dock',text:'You are on the dock. The pond is big and flat. A red shed is up the hill. A ship is stuck in the mud.',hint:'Tap Chip.',things:['chip'],exits:[{label:'Run to the shed',to:'shed'},{label:'Jump on the ship',to:'ship'},{label:'Run to the pond',to:'pond',needs:'net',blocked:'Stop! You must get a net. Check the shed.'}]},
+  {id:'shed',name:'The Shed',text:'It is a red shed. It is dim and damp. A big chest is in the back.',hint:'Tap the chest. Then tap the tag.',things:['chest','tag'],exits:[{label:'Run to the dock',to:'dock'}]},
+  {id:'ship',name:'The Ship',text:'It is a big ship, but it is stuck. A crab sits on the deck.',hint:'Tap the crab.',things:['crab'],exits:[{label:'Hop off to the dock',to:'dock'}]},
+  {id:'pond',name:'The Pond',text:'The pond is still. You can not spot a fish.',hint:'Yell what is on the tag.',things:['pond'],exits:[{label:'Run to the dock',to:'dock'}]}
+ ],
+ things:{
+  chip:{kind:'friend',name:'Chip',emoji:'🐈',look:'Chip is a black cat. Chip is thin and sad.',talk:'I must have a fish to munch. Can you get one fish?',wants:['fish'],done:'Chip gets the fish. Munch, munch! Chip is glad. Chip sits in the sun and has a nap. Thank you!',win:true,after:'Yum, yum!'},
+  chest:{name:'chest',emoji:'🧰',look:'A big chest. Lift the lid! A net is in it.',find:['net']},
+  net:{name:'net',emoji:'🥅',take:true,look:'A fish net on a long stick.'},
+  tag:{name:'tag',emoji:'🏷️',look:'A tag on the chest. It has a hint on it.',read:'To get a fish, yell SPLASH at the pond.'},
+  crab:{kind:'friend',name:'crab',emoji:'🦀',look:'A red crab on the deck.',talk:'Click, click! Fish swim up to a splash. Yell it at the pond!'},
+  pond:{name:'pond',emoji:'🌊',look:'The pond is still and flat.',magicWord:'splash',magicText:'You yell SPLASH! A fish jumps up. You grab it with the net!',magicFind:['fish']},
+  fish:{name:'fish',emoji:'🐟',take:true,look:'A big fat fish. Yum!'}
+ }};
+const BUILT=[HAT,CHIP,DRAGON,HEN,CHEESE,CRAB,LIGHT,LIBRARY,BELL,SNOW,CLOCK,BOTTLE];
 const SHELF=[
+ {lv:0,t:'The Big Red Hat',em:'🎩',c:'#9c3d2f',id:'big-red-hat'},{lv:0,t:'Chip and the Fish',em:'🐟',c:'#2f7d5b',id:'chip-and-fish'},
  {lv:1,t:'The Sleepy Dragon',em:'🐉',c:'#b8392a',id:'sleepy-dragon'},{lv:1,t:'The Hen Got Out',em:'🐔',c:'#a0602e',id:'hen-got-out'},{lv:1,t:"Pip's Lost Cheese",em:'🧀',c:'#8a6a00',id:'pips-cheese'},
  {lv:2,t:"The Crab King's Crown",em:'🦀',c:'#1d6e7a',id:'crab-king'},{lv:2,t:'The Lighthouse Cat',em:'🐈',c:'#2f4f8a',id:'lighthouse-cat'},{lv:2,t:'The Library After Dark',em:'📚',c:'#5f3a96',id:'library-dark'},
  {lv:3,t:'The Lost Bell',em:'🔔',c:'#7a4a12',id:'lost-bell'},{lv:3,t:'The Snow Fort',em:'❄️',c:'#3d6a9a',id:'snow-fort'},{lv:3,t:'The Clockwork Garden',em:'🗝️',c:'#3f6b28',id:'clockwork-garden'},{lv:3,t:'The Map in the Bottle',em:'🍾',c:'#1f5a52',id:'map-bottle'}];
@@ -681,8 +718,10 @@ $('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='type
  else if(e.target.classList.contains('magic')){const v=$('#mw').value;magic(v,S.sel);renderPlay()}});
 $('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
 $('#restart').addEventListener('click',()=>startStory(story,true));
-function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv?'Level '+o.lv:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
- $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[1,2,3].map(l=>`<div class="lvl">Level ${l}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+// Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
+const LVL_NAMES={0:'First adventures · reading stages 2–3',1:'Level 1 · reading stage 4 and up',2:'Level 2 · reading stage 5',3:'Level 3 · reading stage 5'};
+function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv?'Level '+o.lv:(o.lv===0?'First adventure':'Our story')):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
+ $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
  <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
 function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}
