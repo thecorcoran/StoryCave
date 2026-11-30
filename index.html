@@ -719,8 +719,9 @@ $('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='type
 $('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
 $('#restart').addEventListener('click',()=>startStory(story,true));
 // Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
-const LVL_NAMES={0:'First adventures · reading stages 2–3',1:'Level 1 · reading stage 4 and up',2:'Level 2 · reading stage 5',3:'Level 3 · reading stage 5'};
-function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv?'Level '+o.lv:(o.lv===0?'First adventure':'Our story')):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
+const LVL_NAMES={0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
+const LVL_STAGE={0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
+function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
  $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
  <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
